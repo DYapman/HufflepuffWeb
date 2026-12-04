@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hufflepuff — Shelter Staff Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #FFF1EC;
+      color: #3A1F1D;
+      padding: 28px 16px;
+    }
+    .wrap { max-width: 700px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 24px; }
+    .header h1 { font-size: 32px; font-weight: 800; }
+    .header p { color: #6E4B46; margin-top: 4px; font-size: 14px; }
+    .badge {
+      display: inline-block;
+      background: #3A1F1D;
+      color: #FFF1EC;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-top: 10px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 2px solid #F3CFC6;
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(58, 31, 29, 0.06);
+    }
+    .pup-meta { font-size: 14px; color: #6E4B46; margin-top: 4px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0 20px;
+    }
+    .stat-box {
+      background: #FFF1EC;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-label { font-size: 12px; color: #6E4B46; font-weight: 600; }
+    .stat-val { font-size: 26px; font-weight: 800; color: #D9503F; margin-top: 4px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    button {
+      flex: 1;
+      min-width: 180px;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-coral { background: #F98B7A; color: #3A1F1D; }
+    .btn-dark { background: #3A1F1D; color: #FFF1EC; }
+    .status-line { font-size: 13px; color: #6E4B46; margin-top: 12px; }
+    h3 { margin-bottom: 10px; font-size: 18px; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    li {
+      background: #FFF1EC;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    li strong { color: #D9503F; }
+
+    /* Responsive mobile layout */
+    @media (max-width: 600px) {
+      body { padding: 16px 12px; }
+      .header h1 { font-size: 25px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>Hufflepuff Staff Portal</h1>
+      <p>Real-Time AR Shelter Companion Admin Dashboard</p>
+      <span class="badge" id="connStatus">Connecting to Firebase...</span>
+    </div>
+
+    <div class="card">
+      <h3>Featured Shelter Pup: Hufflepuff</h3>
+      <p class="pup-meta">German Shepherd • 2 Years • <strong id="adoptStatus">Available</strong></p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Adopters</div>
+          <div class="stat-val" id="count">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Global Level</div>
+          <div class="stat-val" id="level">1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">2X XP Boost</div>
+          <div class="stat-val" id="boost">OFF</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-coral" onclick="toggleBoost()">Toggle 2X XP Boost</button>
+        <button class="btn-dark" onclick="resetLevel()">Reset Global Level to 1</button>
+      </div>
+      <p class="status-line" id="actionMsg">Live sync ready — changes reflect immediately inside Unity AR.</p>
+    </div>
+
+    <div class="card">
+      <h3>Live Adoption & Support Pledges</h3>
+      <ul id="pledgeList"><li>Loading pledges...</li></ul>
+    </div>
+  </div>
+
+  <!-- Firebase Compat CDN SDKs (works directly in any browser & GitHub Pages) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyB_fVjNMshaaT3O-CmlSIKFYhoD-5vSh08",
+      authDomain: "hufflepuff-42779.firebaseapp.com",
+      databaseURL: "https://hufflepuff-42779-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "hufflepuff-42779",
+      storageBucket: "hufflepuff-42779.firebasestorage.app",
+      messagingSenderId: "242305165022",
+      appId: "1:242305165022:web:7d2d2123ba289b5be2044f"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+    let boostState = false;
+
+    // Anonymous Auth so staff dashboard satisfies Firebase Rules (auth != null)
+    auth.signInAnonymously()
+      .then(() => {
+        document.getElementById('connStatus').innerText = "Live Connected • Staff Admin";
+      })
+      .catch((err) => {
+        document.getElementById('connStatus').innerText = "Read-Only (Enable Anonymous Auth)";
+        console.error(err);
+      });
+
+    db.ref('dogs/hufflepuff').on('value', (snap) => {
+      const d = snap.val() || {};
+      document.getElementById('count').innerText = d.selectedCount || 0;
+      document.getElementById('level').innerText = d.globalLevel || 1;
+      document.getElementById('adoptStatus').innerText = d.adoptionStatus || "Available";
+      boostState = !!d.doubleXP;
+      document.getElementById('boost').innerText = boostState ? "ON" : "OFF";
+    });
+
+    db.ref('pledges').orderByChild('timestamp').on('value', (snap) => {
+      const list = document.getElementById('pledgeList');
+      list.innerHTML = "";
+      const items = [];
+      snap.forEach((child) => { items.push(child.val()); });
+      items.reverse();
+
+      if (items.length === 0) {
+        list.innerHTML = "<li>No pledges yet — finish Level 3 in Unity to post one!</li>";
+        return;
+      }
+
+      items.forEach((p) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${escapeHtml(p.user || 'Adopter')}:</strong> "${escapeHtml(p.message || '')}"`;
+        list.appendChild(li);
+      });
+    });
+
+    function toggleBoost() {
+      const nextState = !boostState;
+      db.ref('dogs/hufflepuff/doubleXP').set(nextState)
+        .then(() => {
+          document.getElementById('actionMsg').innerText = nextState
+            ? "2X XP Boost pushed to Unity!"
+            : "2X XP Boost turned off.";
+        })
+        .catch((e) => {
+          document.getElementById('actionMsg').innerText = "Error: " + e.message;
+        });
+    }
+
+    function resetLevel() {
+      db.ref('dogs/hufflepuff/globalLevel').set(1)
+        .then(() => {
+          document.getElementById('actionMsg').innerText = "Global level reset to 1.";
+        })
+        .catch((e) => {
+          document.getElementById('actionMsg').innerText = "Error: " + e.message;
+        });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>
