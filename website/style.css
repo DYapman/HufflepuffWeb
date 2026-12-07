@@ -1,0 +1,264 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background-color: #F3DE9D;
+  color: #1A1410;
+  min-height: 100vh;
+  padding: 36px 20px 44px;
+}
+
+.wrap {
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.dog-logo {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+}
+
+.header h1 {
+  font-size: 27px;
+  font-weight: 500;
+  color: #9F6638;
+  letter-spacing: 0.4px;
+}
+
+/* Top Stats Bar */
+.stats-bar {
+  background-color: #EBC57E;
+  border-radius: 10px;
+  padding: 18px 34px;
+  margin-bottom: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-item {
+  font-size: 16px;
+  font-weight: 400;
+  color: #1A1410;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.stat-item.right {
+  justify-content: center;
+}
+
+.stat-val {
+  font-size: 19px;
+  font-weight: 500;
+}
+
+/* Middle Action Cards */
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  padding: 0 14px;
+  margin-bottom: 38px;
+}
+
+.control-card {
+  background-color: #F1C68D;
+  border-radius: 14px;
+  padding: 20px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: center;
+}
+
+.control-title {
+  font-size: 16px;
+  font-weight: 400;
+  color: #1A1410;
+}
+
+/* 2X XP Boost Pill Toggle */
+.xp-toggle {
+  position: relative;
+  width: 158px;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background-color: #CBB695;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 26px;
+  padding-right: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1A1410;
+  transition: background-color 0.25s ease, padding 0.25s ease, transform 0.1s ease;
+}
+
+.xp-toggle:active {
+  transform: scale(0.97);
+}
+
+.xp-toggle.is-on {
+  background-color: #9BD79B;
+  padding-left: 10px;
+  padding-right: 28px;
+}
+
+.xp-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #DCDCDC;
+  transition: transform 0.25s ease;
+  pointer-events: none;
+}
+
+.xp-toggle.is-on .xp-thumb {
+  transform: translateX(118px);
+}
+
+/* Reset Button */
+.reset-btn {
+  width: 196px;
+  max-width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background-color: #EA9E85;
+  color: #1A1410;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.reset-btn:hover {
+  background-color: #E38F74;
+}
+
+.reset-btn:active {
+  transform: scale(0.97);
+}
+
+/* User and Pledges Card */
+.pledges-card {
+  background-color: #EBC57E;
+  border-radius: 10px;
+  padding: 24px 26px 28px;
+}
+
+.pledges-card h2 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #1A1410;
+  margin-bottom: 16px;
+}
+
+.pledge-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pledge-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pledge-user {
+  font-size: 12.5px;
+  color: #2B2117;
+  padding-left: 2px;
+}
+
+.pledge-box {
+  background-color: #EAE0CA;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 16px;
+  color: #1A1410;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+/* Subtle Footer Status */
+.footer-status {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: #8A6540;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Responsive Mobile Layout */
+@media (max-width: 600px) {
+  body {
+    padding: 22px 14px 32px;
+  }
+
+  .header {
+    gap: 12px;
+  }
+
+  .dog-logo {
+    width: 54px;
+    height: 54px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .stats-bar {
+    grid-template-columns: 1fr;
+    padding: 16px 20px;
+    gap: 10px;
+  }
+
+  .stat-item.right {
+    justify-content: flex-start;
+  }
+
+  .controls-grid {
+    grid-template-columns: 1fr;
+    padding: 0;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+
+  .pledges-card {
+    padding: 20px 18px 24px;
+  }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hufflepuff Staff Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header class="header">
+      <svg class="dog-logo" viewBox="0 0 100 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Left Ear -->
+        <path d="M23 42 L18 11 C18 7 23 5 26 8 L44 26 Z" fill="#6E452C" stroke="#3D211D" stroke-width="4" stroke-linejoin="round" />
+        <path d="M24 35 L22 17 L36 28 Z" fill="#E3B587" />
+        <!-- Right Ear -->
+        <path d="M77 42 L82 11 C82 7 77 5 74 8 L56 26 Z" fill="#6E452C" stroke="#3D211D" stroke-width="4" stroke-linejoin="round" />
+        <path d="M76 35 L78 17 L64 28 Z" fill="#E3B587" />
+        <!-- Head Base -->
+        <path d="M50 22 C72 22 86 38 87 56 C88 73 72 86 50 86 C28 86 12 73 13 56 C14 38 28 22 50 22 Z" fill="#FFFFFF" />
+        <!-- Forehead Fur Mask -->
+        <path d="M16 47 C20 30 33 22 50 22 C67 22 80 30 84 47 C79 44 73 38 66 38 C58 38 53 45 50 49 C47 45 42 38 34 38 C27 38 21 44 16 47 Z" fill="#7D4C2D" />
+        <!-- Head Outline -->
+        <path d="M50 22 C72 22 86 38 87 56 C88 73 72 86 50 86 C28 86 12 73 13 56 C14 38 28 22 50 22 Z" fill="none" stroke="#3D211D" stroke-width="4" />
+        <!-- Eyes -->
+        <circle cx="34" cy="54" r="3.6" fill="#3D211D" />
+        <circle cx="66" cy="54" r="3.6" fill="#3D211D" />
+        <!-- Tongue -->
+        <path d="M44 74 L44 84 C44 90 56 90 56 84 L56 74 Z" fill="#E86A8C" stroke="#3D211D" stroke-width="3.5" stroke-linejoin="round" />
+        <!-- Mouth -->
+        <path d="M50 67 L50 71" stroke="#3D211D" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M36 69 C39 76 47 76 50 71 C53 76 61 76 64 69" fill="none" stroke="#3D211D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Nose -->
+        <ellipse cx="50" cy="64" rx="5.5" ry="4" fill="#7D4C2D" stroke="#3D211D" stroke-width="3.2" />
+      </svg>
+      <h1>Hufflepuff Staff Portal</h1>
+    </header>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+      <div class="stat-item">
+        <span>Total Adopters:</span>
+        <span class="stat-val" id="count">0</span>
+      </div>
+      <div class="stat-item right">
+        <span>Global Level:</span>
+        <span class="stat-val" id="level">1</span>
+      </div>
+    </section>
+
+    <!-- Controls Row -->
+    <section class="controls-grid">
+      <div class="control-card">
+        <div class="control-title">Turn on 2X XP Boost</div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked="false"
+          id="boostToggle"
+          class="xp-toggle"
+        >
+          <span id="boost">OFF</span>
+          <span class="xp-thumb" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="control-card">
+        <div class="control-title">Reset Global level</div>
+        <button type="button" id="resetBtn" class="reset-btn">RESET</button>
+      </div>
+    </section>
+
+    <!-- Pledges Container -->
+    <section class="pledges-card">
+      <h2>User and Pledges</h2>
+      <ul class="pledge-list" id="pledgeList">
+        <li class="pledge-item">
+          <div class="pledge-box">Loading pledges...</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Subtle Live Sync Status -->
+    <footer class="footer-status">
+      <span id="connStatus">Connecting to Firebase...</span>
+      <span id="actionMsg">Live sync ready — changes reflect immediately inside Unity AR.</span>
+    </footer>
+  </div>
+
+  <!-- Firebase Compat CDN SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
